@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Zehra Bashir, Sociology student and creative individual based in Kolkata.">
+<title>Zehra Bashir | Personal Portfolio</title>
+<style>
+  :root {
+    --ink: #514b50;
+    --muted: #777078;
+    --rose: #d99eaa;
+    --rose-dark: #a96578;
+    --sage: #a9b9a5;
+    --cream: #fffaf6;
+    --lilac: #e8e0ef;
+    --line: #eee4e1;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #fbf7f4;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.65;
+  }
+  .page {
+    width: min(1080px, calc(100% - 34px));
+    margin: 28px auto;
+    background: var(--cream);
+    border: 1px solid #f0e7e3;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(112, 83, 91, .09);
+    position: relative;
+  }
+  .hero {
+    min-height: 330px;
+    padding: 64px 8% 58px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #f7e8e8 0%, #f5edf2 54%, #edf2e9 100%);
+  }
+  .hero::before, .hero::after {
+    content: "✿";
+    position: absolute;
+    color: rgba(169, 185, 165, .42);
+    font-size: 150px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hero::before { right: 7%; top: 15px; transform: rotate(-18deg); }
+  .hero::after { right: 22%; bottom: -54px; color: rgba(217, 158, 170, .25); font-size: 210px; }
+  .eyebrow {
+    color: var(--rose-dark);
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    font-size: .75rem;
+    font-weight: 700;
+    margin: 0 0 13px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(2.7rem, 7vw, 4.6rem);
+    letter-spacing: -.045em;
+    line-height: 1.08;
+    margin: 0;
+    max-width: 650px;
+  }
+  .hero p.lead { max-width: 560px; margin: 19px 0 0; color: #6e626a; font-size: 1.08rem; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; position: relative; z-index: 1; }
+  .button {
+    display: inline-block; text-decoration: none; border-radius: 999px;
+    padding: 10px 19px; font-size: .9rem; font-weight: 650;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .button:hover { transform: translateY(-2px); }
+  .button.primary { color: white; background: var(--rose-dark); }
+  .button.secondary { color: #675b64; background: rgba(255,255,255,.72); border: 1px solid #eadcdd; }
+  nav {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 28px;
+    padding: 15px 20px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.65);
+  }
+  nav a { text-decoration: none; color: #766a72; font-size: .88rem; font-weight: 600; }
+  nav a:hover { color: var(--rose-dark); }
+  main { padding: 12px 8% 58px; }
+  section { padding-top: 43px; scroll-margin-top: 20px; }
+  .section-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 19px; }
+  .section-heading .flower { color: var(--rose); font-size: 1.35rem; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif; font-size: 1.85rem;
+    font-weight: 500; margin: 0; letter-spacing: -.02em;
+  }
+  .intro { max-width: 760px; color: var(--muted); margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 17px;
+    padding: 21px 22px; box-shadow: 0 5px 18px rgba(100, 76, 82, .035);
+  }
+  .card h3 { margin: 0 0 7px; font-size: 1.04rem; color: #65545e; }
+  .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+  .meta { color: var(--rose-dark) !important; font-size: .83rem !important; font-weight: 650; margin-bottom: 9px !important; }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    background: #f4edf2; border: 1px solid #eadfe8; color: #766272;
+    padding: 8px 13px; border-radius: 999px; font-size: .88rem;
+  }
+  .tag:nth-child(3n+1) { background: #eef2eb; border-color: #e0e8dc; color: #61725f; }
+  .tag:nth-child(3n+2) { background: #fbefed; border-color: #f2dfdc; color: #986c70; }
+  .education-card { border-left: 4px solid var(--sage); }
+  .award-card { background: linear-gradient(120deg, #fbf0ef, #f5f0f7); border: 0; }
+  .contact {
+    margin-top: 48px; padding: 30px; border-radius: 20px;
+    background: linear-gradient(120deg, #edf2e9, #f7ebee);
+    text-align: center;
+  }
+  .contact h2 { margin-bottom: 8px; }
+  .contact p { color: var(--muted); margin: 6px 0; }
+  .contact a { color: var(--rose-dark); text-decoration: none; font-weight: 650; }
+  footer { text-align: center; padding: 22px; color: #948991; font-size: .8rem; }
+  .small-flower { color: var(--rose); }
+  @media (max-width: 650px) {
+    .page { width: min(100% - 18px, 1080px); margin: 9px auto; border-radius: 18px; }
+    .hero { padding: 49px 7% 48px; }
+    .hero::before { right: -25px; top: 25px; font-size: 110px; }
+    nav { gap: 13px 20px; }
+    main { padding: 5px 7% 42px; }
+    .grid { grid-template-columns: 1fr; }
+    .contact { padding: 25px 16px; }
+  }
+  @media print {
+    body { background: white; }
+    .page { width: 100%; margin: 0; box-shadow: none; border: 0; }
+    nav, .hero-links { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <p class="eyebrow">Personal portfolio · Kolkata</p>
+    <h1>Zehra Bashir</h1>
+    <p class="lead">Sociology undergraduate with a curious mind, a creative spirit, and an interest in people, ideas, and meaningful work.</p>
+    <div class="hero-links">
+      <a class="button primary" href="#contact">Get in touch</a>
+      <a class="button secondary" href="#about">Discover my journey</a>
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <section id="about">
+      <div class="section-heading"><span class="flower">✿</span><h2>A little about me</h2></div>
+      <p class="intro">
+        I am currently pursuing a Bachelor of Arts in Sociology at Women’s Christian College.
+        My academic journey has helped me develop research, information interpretation, and
+        academic writing skills. Alongside my studies, I enjoy drawing and painting and value
+        communication, empathy, teamwork, and continuous learning.
+      </p>
+    </section>
+
+    <section id="education">
+      <div class="section-heading"><span class="flower">✿</span><h2>Education</h2></div>
+      <div class="grid">
+        <article class="card education-card">
+          <p class="meta">Undergraduate · Expected 2027</p>
+          <h3>Bachelor of Arts (B.A.) in Sociology</h3>
+          <p>Women’s Christian College<br>Currently in 4th year</p>
+        </article>
+        <article class="card education-card">
+          <p class="meta">School education</p>
+          <h3>Khalsa English High School</h3>
+          <p>Completed schooling; 12th standard listed in education background.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-heading"><span class="flower">✿</span><h2>Experience & academic work</h2></div>
+      <div class="grid">
+        <article class="card">
+          <p class="meta">Internship · 1 month</p>
+          <h3>Fevicryl Internship</h3>
+          <p>Gained practical exposure through an internship with Fevicryl and developed an understanding of the activities and responsibilities involved.</p>
+        </article>
+        <article class="card">
+          <p class="meta">Academic experience</p>
+          <h3>Sociology Dissertation</h3>
+          <p>Completed undergraduate research on <em>“Impact of Contemporary Global Conflict on Youth”</em>, developing research, information interpretation, and academic writing skills.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-heading"><span class="flower">✿</span><h2>Skills & strengths</h2></div>
+      <div class="skills">
+        <span class="tag">Verbal Communication</span>
+        <span class="tag">Interpersonal Skills</span>
+        <span class="tag">Empathy & Active Listening</span>
+        <span class="tag">Creative Thinking</span>
+        <span class="tag">Drawing & Painting</span>
+        <span class="tag">Basic Computer Knowledge</span>
+        <span class="tag">Information Interpretation</span>
+        <span class="tag">Learning & Comprehension</span>
+        <span class="tag">Teamwork & Relationship Building</span>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="section-heading"><span class="flower">✿</span><h2>Achievements & recognition</h2></div>
+      <div class="card award-card">
+        <h3>Academic recognition in Sociology</h3>
+        <p>Awarded twice for securing the highest marks in Sociology during Semester 3 and Semester 4. The dissertation was also recognized at institute level.</p>
+      </div>
+    </section>
+
+    <section id="languages">
+      <div class="section-heading"><span class="flower">✿</span><h2>Languages</h2></div>
+      <div class="skills">
+        <span class="tag">English</span><span class="tag">Hindi</span>
+        <span class="tag">Urdu</span><span class="tag">Bengali</span>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let’s connect</h2>
+      <p>Open to opportunities and conversations.</p>
+      <p><a href="mailto:zehrabashir1244@gmail.com">zehrabashir1244@gmail.com</a></p>
+      <p><a href="tel:+918100431244">+91 8100431244</a> · Kolkata, 700 023</p>
+    </section>
+  </main>
+  <footer>Made with care <span class="small-flower">✿</span> · Zehra Bashir</footer>
+</div>
+</body>
+</html>
